@@ -1,8 +1,4 @@
 #include <iostream>
-#include <string>
-#include <vector>
-#include <iomanip>
-
 using namespace std;
 
 class RekeningBank {
@@ -17,7 +13,7 @@ public:
 
     virtual void tampilkanInfo() {
         cout << "Nama Nasabah   : " << namaNasabah << endl;
-        cout << "Saldo Saat Ini : Rp " << fixed << setprecision(0) << saldo << endl;
+        cout << "Saldo Saat Ini : Rp " << saldo << endl;
     }
 
     virtual ~RekeningBank() {}
@@ -47,7 +43,6 @@ public:
     RekeningPremium(string nama, double saldoAwal) : RekeningBank(nama, saldoAwal) {}
 
     void potongAdmin() override {
-        // Aturan dinamis sesuai soal
         if (saldo > 10000000) {
             cout << "Sedang Memproses Transaksi " << namaNasabah << " (Premium) -> Saldo di atas Rp 10 Juta, Bebas biaya admin!." << endl;
         } else {
@@ -58,30 +53,30 @@ public:
 };
 
 int main() {
-    vector<RekeningBank*> daftarNasabah;
+    int jumlahNasabah = 4;
+    RekeningBank* daftarNasabah[4];
 
-    daftarNasabah.push_back(new RekeningSyariah("Ahmad Fadhil", 5000000));
-    daftarNasabah.push_back(new RekeningKonvensional("Vestia Zeta", 5000000));
-    daftarNasabah.push_back(new RekeningPremium("Kobo Kanaeru", 15000000));
+    daftarNasabah[0] = new RekeningSyariah("Ahmad Fadhil", 5000000);
+    daftarNasabah[1] = new RekeningKonvensional("Vestia Zeta", 5000000);
+    daftarNasabah[2] = new RekeningPremium("Kobo Kanaeru", 15000000);
+    daftarNasabah[3] = new RekeningPremium("Evanescia", 9000000);
 
     cout << "===================\n";
     cout << " BANK GIBRAN JAYA \n";
     cout << "===================\n\n";
 
-    for (RekeningBank* nasabah : daftarNasabah) {
-        nasabah->potongAdmin();
-        nasabah->tampilkanInfo();
+    for (int i = 0; i < jumlahNasabah; i++) {
+        daftarNasabah[i]->potongAdmin();
+        daftarNasabah[i]->tampilkanInfo();
         cout << "------------------------------------------\n";
     }
 
     cout << "Terimakasih telah menggunakan layanan Bank Gibran Jaya.\n";
     cout << endl;
 
-    for (RekeningBank* nasabah : daftarNasabah) {
-        delete nasabah;
+    for (int i = 0; i < jumlahNasabah; i++) {
+        delete daftarNasabah[i];
     }
-    
-    daftarNasabah.clear();
 
     return 0;
 }
